@@ -1,0 +1,7 @@
+.type 0 nil
+.type 1 false
+.type 17 true
+.type 3 integer
+.type 19 float
+.type 4 short_string
+.type 20 long_string
