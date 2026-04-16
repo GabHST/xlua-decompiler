@@ -95,6 +95,29 @@ xLua format:                          Standard Lua 5.4:
                                       [debug...]
 ```
 
+## Comparison with Other Tools
+
+| Tool | xLua Support | Lua 5.4 | Constant Type Fix | Root Proto Fix | Upvalue Fix | Batch | Output |
+|------|:---:|:---:|:---:|:---:|:---:|:---:|------|
+| **xlua-decompiler** | **Yes** | **Yes** | **Yes** (typemap) | **Yes** | **Yes** (unluac native) | **Yes** | Readable Lua source |
+| [unluac](https://sourceforge.net/projects/unluac/) | No | Yes | No | No | Partial | No | Requires standard format input |
+| [xLuaDumper](https://github.com/fengberd/xLuaDumper) | Partial | No | No | No | No | No | Dumps bytecode only, no decompilation |
+| [luadec](https://github.com/viruscamp/luadec) | No | No (5.1-5.3) | No | No | No | No | Doesn't support Lua 5.4 |
+| [LuaDecompy](https://github.com/CPunch/LuaDecompy) | No | No (5.1) | No | No | No | No | Lua 5.1 only, experimental |
+| [luajit-decompiler-v2](https://github.com/nickorlow/luajit-decompiler-v2) | No | No (LuaJIT) | N/A | N/A | N/A | Yes | LuaJIT only, different format |
+| [RustyLuaDec](https://github.com/dondish/RustyLuaDec) | No | Yes | No | No | No | No | Standard Lua 5.4 only |
+| GameGuardian | Manual | No | Manual | Manual | Manual | No | Requires rooted device + manual work |
+
+**Key:** xlua-decompiler is the only tool that handles the full xLua-to-source pipeline automatically. Other tools either don't support xLua's custom format, don't support Lua 5.4, or only perform partial steps.
+
+### Why not just use unluac directly?
+
+unluac is an excellent Lua decompiler, but it expects **standard** Lua bytecode. xLua's custom file header and missing root proto fields cause unluac to reject the file outright. xlua-decompiler acts as a **preprocessor** that transforms xLua bytecode into the standard format that unluac expects.
+
+### Why not xLuaDumper?
+
+[xLuaDumper](https://github.com/fengberd/xLuaDumper) can extract bytecode from xLua, but it focuses on opcode diffing between xLua and standard Lua. It does **not** handle the constant type swap, root proto format differences, or provide a decompilation pipeline. It also requires the game's DLLs to be loaded.
+
 ## Typemap
 
 The `xlua_typemap.txt` file tells unluac how to interpret xLua's constant types:
